@@ -1,3 +1,5 @@
+# Roguelike Upgrade System
+
 This is the most important feature of the mod. In-game, press `G` to open the following screen:
 
 <img src="https://github.com/user-attachments/assets/171074df-da5f-4831-81b8-f5943b5d3625" width="750"/>
@@ -14,5 +16,4 @@ After obtaining an upgrade from the pool, it will appear in the corresponding up
 
 The player's Upgrade Points are displayed in the bottom-left corner.
 Each draw costs 1 Upgrade Point.
-Methods of obtaining Upgrade Points are explained on another page.
-
+Methods of obtaining Upgrade Points are explained on [Here](Roguelike-Upgrade-System/Upgrade-Points.md).
