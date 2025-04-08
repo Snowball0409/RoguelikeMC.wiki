@@ -5,11 +5,11 @@ And also provide some useful information for datapack and modpack developers.
 
 # Table of Contents
 
--   [Roguelike Upgrade System](Roguelike-Upgrade-System.md)
--   [Item Decay on Death](Item-Decay-On-Death.md)
--   [Boss Defeat Progression](Boss-Defeat-Progression.md)
--   [Configuration](Configuration.md)
--   [Commands](Commands.md)
+-   [Roguelike Upgrade System](https://github.com/Snowball0409/RoguelikeMC/wiki/Roguelike-Upgrade-System)
+-   [Item Decay on Death](https://github.com/Snowball0409/RoguelikeMC/wiki/Item-Decay-On-Death)
+-   [Boss Defeat Progression](https://github.com/Snowball0409/RoguelikeMC/wiki/Boss-Defeat-Progression)
+-   [Configuration](https://github.com/Snowball0409/RoguelikeMC/wiki/Configuration)
+-   [Commands](https://github.com/Snowball0409/RoguelikeMC/wiki/Commands)
 
--   [For Datapack Developers](For-Datapack-Developers.md)
--   [For Modpack Developers](For-Modpack-Developers.md)
+-   [For Datapack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/For-Datapack-Developers)
+-   [For Modpack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/For-Modpack-Developers)
