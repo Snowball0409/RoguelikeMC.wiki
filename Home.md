@@ -1,4 +1,4 @@
 Welcome to the RoguelikeMC wiki!
 Here will teach you how to play this mod.
 
-[Roguelike Upgrade System](Home/RoguelikeUpgradeSystem.md)
+[Roguelike Upgrade System](Home/Roguelike Upgrade System.md)
