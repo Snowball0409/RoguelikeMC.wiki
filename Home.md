@@ -1,15 +1,15 @@
-## Welcome to the RoguelikeMC wiki!
+# Welcome to the RoguelikeMC wiki!
 
-Here will teach you how to play this mod. And also provide some useful information for datapack and modpack developers.
+Here will teach you how to play this mod.
+And also provide some useful information for datapack and modpack developers.
 
-## Table of Contents
+# Table of Contents
 
--   [Roguelike Upgrade System](Home/Roguelike-Upgrade-System.md)
-    -   [Upgrade Points](Home/Roguelike-Upgrade-System/Upgrade-Points.md)
--   [Item Decay on Death](Home/Item-Decay-On-Death.md)
--   [Boss Defeat Progression](Home/Boss-Defeat-Progression.md)
--   [Configuration](Home/Configuration.md)
--   [Commands](Home/Commands.md)
+-   [Roguelike Upgrade System](Roguelike-Upgrade-System.md)
+-   [Item Decay on Death](Item-Decay-On-Death.md)
+-   [Boss Defeat Progression](Boss-Defeat-Progression.md)
+-   [Configuration](Configuration.md)
+-   [Commands](Commands.md)
 
--   [For Datapack Developers](Home/For-Datapack-Developers.md)
--   [For Modpack Developers](Home/For-Modpack-Developers.md)
+-   [For Datapack Developers](For-Datapack-Developers.md)
+-   [For Modpack Developers](For-Modpack-Developers.md)
