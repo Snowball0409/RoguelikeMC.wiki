@@ -3,13 +3,20 @@
 Here will teach you how to play this mod.
 And also provide some useful information for datapack and modpack developers.
 
-# Table of Contents
+# Main System
 
--   [Roguelike Upgrade System](https://github.com/Snowball0409/RoguelikeMC/wiki/Roguelike-Upgrade-System)
--   [Item Decay on Death](https://github.com/Snowball0409/RoguelikeMC/wiki/Item-Decay-On-Death)
--   [Boss Defeat Progression](https://github.com/Snowball0409/RoguelikeMC/wiki/Boss-Defeat-Progression)
--   [Configuration](https://github.com/Snowball0409/RoguelikeMC/wiki/Configuration)
--   [Commands](https://github.com/Snowball0409/RoguelikeMC/wiki/Commands)
+-   [Roguelike Upgrade System](https://github.com/Snowball0409/RoguelikeMC/wiki/Main-System#roguelike-upgrade-system)
+-   [Item Decay on Death](https://github.com/Snowball0409/RoguelikeMC/wiki/Main-System#item-decay-on-death)
+-   [Boss Defeat Progression](https://github.com/Snowball0409/RoguelikeMC/wiki/Main-System#boss-defeat-progression)
+
+# Utils
+
+-   [Commands](https://github.com/Snowball0409/RoguelikeMC/wiki/Utils#commands)
+-   [Configuration](https://github.com/Snowball0409/RoguelikeMC/wiki/Utils#configuration)
+-   [Attributes](https://github.com/Snowball0409/RoguelikeMC/wiki/Utils#attributes)
+-   [Upgrades Lists](https://github.com/Snowball0409/RoguelikeMC/wiki/Utils#upgrades-lists)
+
+# Helps
 
 -   [For Datapack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/For-Datapack-Developers)
 -   [For Modpack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/For-Modpack-Developers)

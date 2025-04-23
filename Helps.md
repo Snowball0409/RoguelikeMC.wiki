@@ -63,15 +63,6 @@ The action types are:
         -   `allow_creative_flying`: Allow the player to fly like creative mode.
         -   `keep_equipment_after_death`: Keep the player's equipment after death.
         -   `one_last_chance`: Give the player one-time _undying of totem_ effect.
-        -   `damage_gain_multiplier`: The damage gain multiplier.
-            -   `Float value`: The value of the multiplier. Will cause the player to take `1+<value>` damage when the player take damage.
-            -   Example:
-            ```json
-            {
-                "type": "event",
-                "value": ["damage_gain_multiplier", "0.5"]
-            }
-            ```
         -   `set_equipment`: Set the player's equipment.
             -   `Integer slot`: The slot to set. The possible values are:
                 -   `3`: Helmet
@@ -101,3 +92,32 @@ The action types are:
                 "value": ["effect_mobs", "minecraft:wither", "0", "8"]
             }
             ```
+        -   `add_loot_table`: The custom loot table will add to specific entity.
+            -   `String entity_id`: The ID of the entity. format like `<mod>:<entity_path>`.
+            -   `String loot_table_id`: The ID of the loot table. format like `<mod>:<loot_table_path>`.
+            -   Example:
+            ```json
+            {
+                "type": "event",
+                "value": [
+                    "add_loot_table",
+                    "minecraft:villager",
+                    "roguelikemc:villager_slayer"
+                ]
+            }
+            ```
+        -   `provoked`: The player will be provoked by the hostile/passive mobs. The mobs will attack the player when they are near in `8` blocks.
+            -   `String entity_id`: The ID of the entity. format like `<mod>:<entity_path>`.
+            -   Example:
+            ```json
+            {
+                "type": "event",
+                "value": ["provoked", "minecraft:iron_golem"]
+            }
+            ```
+
+# For Modpack Developers
+
+If you are a modpack developer, you can use the RoguelikeMC mod in any non-commercial modpack. The mod provides a lot of features that can be used to create a unique experience for your players.
+
+The only thing you need to be careful is the attribute or effect condition. If you remove the mod that provide the attribute or effect, it maybe cause unexpectedly error. So you need to make sure that the mod is always included in your modpack.
