@@ -18,5 +18,5 @@ And also provide some useful information for datapack and modpack developers.
 
 # Helps
 
--   [For Datapack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/For-Datapack-Developers)
--   [For Modpack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/For-Modpack-Developers)
+-   [For Datapack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/Helps#for-datapack-developers)
+-   [For Modpack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/Helps#for-modpack-developers)
