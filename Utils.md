@@ -26,11 +26,10 @@ Upgrade pool command format as follows:
 
 ```markdown
 /roguelikemc <player> pool <add|get|remove> [<pool_id>]
-
+```
 -   `add`: Add \<pool_id\> to player.
 -   `get`: Get upgrade pool from player. Without any arguments.
 -   `remove`: Remove \<pool_id\> from player.
-```
 
 # Configuration
 
