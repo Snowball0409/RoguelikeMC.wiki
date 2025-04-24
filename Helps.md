@@ -116,6 +116,26 @@ The action types are:
             }
             ```
 
+## Creating Custom Upgrade Pools
+
+After 1.2.0 Update, the upgrade pool system is added to the game. You can create your own upgrade pools by creating a new `JSON` file in the `roguelikemc/upgrade_pool` folder in your datapack directory. The file name will be used as the upgrade pool ID.
+
+```json
+{
+  "upgrades": [
+    "roguelikemc:fortunes_favor",
+    "roguelikemc:swift_stride",
+    "roguelikemc:enduring_vitality",
+    ...
+    "roguelikemc:villager_slayer"
+  ],
+}
+
+```
+
+You can use command to set the upgrade pool for the player. The player can only draw upgrades from the specified pool.
+You can only modified the default_pool.json to make come upgrade cannot be draw but can grant by command.
+
 # For Modpack Developers
 
 If you are a modpack developer, you can use the RoguelikeMC mod in any non-commercial modpack. The mod provides a lot of features that can be used to create a unique experience for your players.

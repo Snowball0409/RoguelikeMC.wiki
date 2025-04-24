@@ -22,6 +22,16 @@ Point command format as follows:
 -   `remove`: Remove \<amount\> of upgrade points from player.
 -   `set`: Set \<amount\> of upgrade points to player.
 
+Upgrade pool command format as follows:
+
+```markdown
+/roguelikemc <player> pool <add|get|remove> [<pool_id>]
+
+-   `add`: Add \<pool_id\> to player.
+-   `get`: Get upgrade pool from player. Without any arguments.
+-   `remove`: Remove \<pool_id\> from player.
+```
+
 # Configuration
 
 The config file named `roguelikemc-common.json`, format like below:
@@ -29,21 +39,22 @@ The config file named `roguelikemc-common.json`, format like below:
 ```json
 {
     "enableUpgradeSystem": true,
-    "enableKillHostileEntityUpgrade": false,
+    "enableKillHostileEntityUpgrade": true,
     "enableAdvancementUpgrade": false,
     "enableLevelUpgrade": false,
-    "enableClearInventoryAfterDeath": true,
-    "enableClearEquipmentAfterDeath": true,
+    "enableClearInventoryAfterDeath": false,
+    "enableClearEquipmentAfterDeath": false,
     "enableDecayInventoryAfterDeath": true,
     "enableDecayEquipmentAfterDeath": true,
     "enableLinearGameStage": true,
-    "killHostileEntityRequirementMinMax": [10, 30],
-    "amountBetweenKillHostileEntityUpgrade": 5,
+    "killHostileEntityRequirement": 10,
     "amountOfLevelUpgrade": 5,
+    "amountOfAdvancementUpgrade": 1,
     "decayInventoryPercentage": 0.6,
     "decayItem": "minecraft:rotten_flesh",
     "decayItemAmountMinMax": [1, 3],
     "gameStageEntities": ["minecraft:wither", "minecraft:ender_dragon"],
+    "bannedUpgrades": [],
     "gameStageDecayPercentage": 0.9
 }
 ```
@@ -60,17 +71,14 @@ There are the explanation of the config:
 -   `enableDecayEquipmentAfterDeath`: Enable the decay equipment after death, include inventory equipment.
 -   `enableLinearGameStage`: Enable the linear game stage.
 
--   `killHostileEntityRequirementMinMax` and `amountBetweenKillHostileEntityUpgrade`: The kill hostile entity requirement. Every time you gain upgrade point by kill hostile entity, you need to kill more next time. In this setting, the amount you need to kill to gain points is:
-    -   10 (first time)
-    -   15 (second time)
-    -   20 (third time)
-    -   25 (fourth time)
-    -   30 (fifth time & after)
+-   `killHostileEntityRequirement`: The kill hostile entity requirement. Every time you gain upgrade point by kill hostile entity. In this setting, you need to kill 10 hostile entities to gain upgrade point.
 -   `amountOfLevelUpgrade`: The amount of level you need to level up to gain upgrade point. In this setting, you need to level up 5 levels to gain upgrade point.
+-   `amountOfAdvancementUpgrade`: The amount of advancement you need to gain to gain upgrade point. In this setting, you need to gain 1 advancement to gain upgrade point.
 -   `decayInventoryPercentage`: The percentage of decaying after you dead. In this setting, each stack of Inventory has a 60% chance of decaying. Value is also use on equipment decay.
 -   `decayItem`: The item you will get after decay.
 -   `decayItemAmountMinMax`: The stack amount after decay.
 -   `gameStageEntities`: The entities you need to defeat to unlock the next game stage.
+-   `bannedUpgrades`: The upgrades you want to ban. You can use the upgrade name in suggestion.
 -   `gameStageDecayPercentage`: The percentage of damage decaying before you unlock game stage.
 
 # Attributes
