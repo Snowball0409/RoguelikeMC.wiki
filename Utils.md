@@ -87,7 +87,7 @@ After RoguelikeMC 1.1.0, there are some new attributes added to the game. You ca
 |----------------|------------|-------|-------------|
 |`rogueliekmc:experience_gain`| 0 | 0-100 | The experience extra gain percentage from Experience Orb collision. |
 |`roguelikemc:damage_ratio`| 0 | 0-100 | The damage extra gain percentage. For example, if `damage_ratio==1`, you will get `amount * (1 + damage_ratio)` damage. |
-|`roguelikemc:critical_chance| 0| 0-1| The critical chance percentage. For example, if `critical_chance==0.1`, you will get 10% chance to deal critical damage. |
+|`roguelikemc:critical_chance`| 0| 0-1| The critical chance percentage. For example, if `critical_chance==0.1`, you will get 10% chance to deal critical damage. |
 |`roguelikemc:critical_damage`| 0.5 | 0-10 | The critical damage extra gain percentage. For example, if `critical_damage==1`, you will get `amount \* (1 + critical_damage)` damage. It affect vanilla critical hit damage, too.|
 
 # Upgrades Lists
