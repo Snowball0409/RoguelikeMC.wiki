@@ -20,3 +20,8 @@ And also provide some useful information for datapack and modpack developers.
 
 -   [For Datapack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/Helps#for-datapack-developers)
 -   [For Modpack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/Helps#for-modpack-developers)
+
+
+***
+
+中文簡介: [巴哈](https://forum.gamer.com.tw/Co.php?bsn=18673&sn=1093013)
