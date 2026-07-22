@@ -2,13 +2,13 @@
 
 The RoguelikeMC mod provides a system for creating custom upgrades and upgrade pools. This allows you to create your own upgrades and add them to the game.
 
-The upgrades are stored in the `roguelikemc/upgrades` folder in your datapack directory. You can create your own upgrades by creating a new `JSON` file in this folder. The file name will be used as the upgrade ID.
+Custom upgrade files are loaded from `data/<namespace>/upgrades/` in your datapack.
 
 ---
 
 ## Creating Custom Upgrades
 
-The format of upgrade data `adamant_guard.json` like below:
+Example upgrade file `data/example/upgrades/adamant_guard.json`:
 
 ```json
 {
@@ -22,18 +22,22 @@ The format of upgrade data `adamant_guard.json` like below:
     "actions": [
         {
             "type": "attribute",
-            "value": ["minecraft:generic.armor", "1", "add_value"]
+            "payload": {
+                "attribute": "minecraft:generic.armor",
+                "amount": 1,
+                "operation": "add_value"
+            }
         }
     ]
 }
 ```
 
-Every upgrade has the following properties:
+Upgrade fields:
 
--   `id`: The ID of the upgrade. This is used to identify the upgrade in the game. It must be unique and cannot contain spaces or special characters. It suggest to same as your json file name.
--   `name`: The name of the upgrade. This is displayed in the game.
--   `description`: The description of the upgrade. This is displayed in the upgrade tooltip.
--   `tier`: The tier of the upgrade. This is used to determine the rarity of the upgrade. The possible values are `common`, `rare`, `epic`, and `legendary`. It will affect the rate you draw from upgrade pool.
+-   `id`: The path part of the upgrade ID. The final loaded ID becomes `<namespace>:<id>`. It is best to keep this the same as the file name.
+-   `name`: The display name shown in game. Built-in upgrades often use translation keys here, but plain text also works.
+-   `description`: The tooltip text shown in game.
+-   `tier`: The rarity of the upgrade. Possible values are `common`, `rare`, `epic`, and `legendary`.
     -   `common`: 50%
     -   `rare`: 30%
     -   `epic`: 15%
@@ -41,84 +45,201 @@ Every upgrade has the following properties:
 -   `isPermanent`: Whether the upgrade is permanent or not. If it is permanent, the upgrade will be retained even after death. If it is not permanent, the upgrade will be lost after death.
 -   `isUnique`: Whether the upgrade is unique or not. If it is unique, you can only have one of this upgrade. If it is not unique, you can have multiple of this upgrade.
 -   `icon`: The icon of the upgrade. It must be a valid resource location.
--   `actions`: The actions of the upgrade. This is an array of actions that will be executed when the upgrade is applied. Each action has the following properties:
-    -   `type`: The type of the action. The possible values are `attribute`, `effect`, `command`, and `event`. It will affect the action you want to do.
-    -   `value`: The value of the action. This is an array of values that will be used by the action. The format of the value depends on the type of the action.
+-   `actions`: A list of actions executed when the upgrade is applied.
+
+New datapacks should use the semantic `type + payload` schema shown above. Legacy `value[]` actions are still accepted for compatibility, but they are no longer the preferred authored format.
 
 The action types are:
 
--   `attribute`: This action will modify the player's attributes. The value is an array of three values:
-    -   `String attribute_id`: The attribute id, format like `<mod>:<attribute_path>`.
-    -   `Double value`: The value to add or multiply.
-    -   `String operation`: The operation to perform. The possible values are `add_value`, `add_multiplied_base`, and `add_multiplied_total`.
--   `effect`: This action will apply a potion effect to the player. The value is an array of three values:
-    -   `String effect_id`: The ID of the effect. format like `<mod>:<effect_path>`.
-    -   `Integer duration`: The duration of the effect in seconds. Use `-1` to set the effect apply every second.
-    -   `Integer amplifier`: The amplifier of the effect, `0` for Level I, and so on.
--   `command`: This action will execute a command. The value is an array of one value:
-    -   `String command`: The command to execute. The command will be executed as the player who trigger the upgrade.
-    -   **You can compat with your datapack to run something special.**
--   `event`: This action will trigger an event. The value is an array of one value:
-    -   `String event`: The event to trigger. The possible values are:
-        -   `allow_creative_flying`: Allow the player to fly like creative mode.
-        -   `keep_equipment_after_death`: Keep the player's equipment after death.
-        -   `one_last_chance`: Give the player one-time _undying of totem_ effect.
-        -   `set_equipment`: Set the player's equipment.
-            -   `Integer slot`: The slot to set. The possible values are:
-                -   `3`: Helmet
-                -   `2`: Chestplate
-                -   `1`: Leggings
-                -   `0`: Boots
-            -   `String nbtString`: The nbtString of the item. You can use `data` command to get the nbtString of the item. Format like `"{id: 'minecraft:diamond_helmet', Count: 1b, tag: {Enchantments: [{id: 'minecraft:protection', lvl: 1}]}}"`. If the String is empty, mean you want to ban the slot.
-            -   Example:
-            ```json
+-   `attribute`: Modify a player attribute.
+    -   Payload fields:
+        -   `attribute`: Attribute ID, for example `minecraft:generic.armor`
+        -   `amount`: Value to add or multiply
+        -   `operation`: `add_value`, `add_multiplied_base`, or `add_multiplied_total`
+
+-   `effect`: Apply a status effect to the player.
+    -   Payload fields:
+        -   `effect`: Effect ID, for example `minecraft:regeneration`
+        -   `duration`: Duration in ticks. Use `-1` to reapply the effect every second.
+        -   `amplifier`: Amplifier level, where `0` means Level I
+
+-   `command`: Execute a command as the player.
+    -   Payload fields:
+        -   `command`: The command to execute
+        -   `needsOwner` (optional): If `true` and the command starts with `summon`, the player's UUID will be inserted as the owner where supported
+
+-   `event`: Trigger a special gameplay event on grant / while owned.
+    -   Common payload field:
+        -   `eventType`: The event to trigger
+    -   Supported values:
+        -   `allow_creative_flying`
+        -   `keep_equipment_after_death`
+        -   `one_last_chance`
+        -   `set_equipment`
+        -   `effect_mobs`
+        -   `provoked`
+        -   `add_loot_table`
+
+-   `trigger`: Fire nested actions after a gameplay event reaches a progress threshold.
+    -   Payload fields:
+        -   `eventType` (required): When progress is counted
+        -   `count` (required): Progress needed before nested actions fire
+        -   `cooldown` (optional, default `0`): Cooldown in ticks after a successful fire
+        -   `preventPlaceBreak` (optional, default `false`): Only for `break`. Ignores blocks the player placed (placed matching blocks can also reduce progress)
+        -   `conditions` (optional): All listed conditions must match
+        -   `actions` (preferred): Nested non-trigger actions to run when the threshold is reached
+        -   `action` (legacy): Singular nested action; still accepted and promoted to `actions`
+    -   Nested `trigger` actions are not supported.
+    -   Supported `eventType` values:
+        -   `kill`: Entity kill
+        -   `attack`: Player attack hit
+        -   `damaged`: Player takes damage
+        -   `trade`: Merchant trade
+        -   `break`: Block broken
+        -   `levelup`: Levels gained (progress accumulates by levels gained)
+    -   Supported condition types:
+        -   `target_hostile`: Target is a hostile mob (not a player)
+        -   `trade_villager`: Trade partner is a villager or wandering trader
+        -   `target_block`: Broken block matches exactly one of `block` or `tag` in the condition payload
+
+### Event payload examples
+
+`set_equipment`:
+
+```json
+{
+    "type": "event",
+    "payload": {
+        "eventType": "set_equipment",
+        "slot": 0,
+        "itemNbt": "{components:{\"minecraft:enchantments\":{levels:{\"minecraft:frost_walker\":2,\"minecraft:binding_curse\":1,\"minecraft:protection\":5}},\"minecraft:unbreakable\":{}},count:1,id:\"minecraft:netherite_boots\"}"
+    }
+}
+```
+
+-   `slot` values:
+    -   `3`: Helmet
+    -   `2`: Chestplate
+    -   `1`: Leggings
+    -   `0`: Boots
+-   `itemNbt`: Item NBT or component string. If it is empty, the slot is treated as blocked.
+
+`effect_mobs`:
+
+```json
+{
+    "type": "event",
+    "payload": {
+        "eventType": "effect_mobs",
+        "effect": "minecraft:wither",
+        "amplifier": 0,
+        "radius": 8
+    }
+}
+```
+
+This reapplies the effect to nearby hostile mobs on a regular tick interval.
+
+`add_loot_table`:
+
+```json
+{
+    "type": "event",
+    "payload": {
+        "eventType": "add_loot_table",
+        "entityType": "minecraft:villager",
+        "lootTable": "roguelikemc:villager_slayer"
+    }
+}
+```
+
+`provoked`:
+
+```json
+{
+    "type": "event",
+    "payload": {
+        "eventType": "provoked",
+        "entityType": "minecraft:iron_golem"
+    }
+}
+```
+
+This causes matching mobs within 16 blocks to target the player.
+
+## Trigger Actions
+
+Examples:
+
+`crimson_reckoning`-style kill trigger:
+
+```json
+{
+    "type": "trigger",
+    "payload": {
+        "eventType": "kill",
+        "count": 3,
+        "cooldown": 160,
+        "conditions": [
             {
-                "type": "event",
-                "value": [
-                    "set_equipment",
-                    "0",
-                    "{components: {\"minecraft:enchantments\": {levels: {\"minecraft:frost_walker\": 2, \"minecraft:binding_curse\": 1, \"minecraft:protection\": 5}}, \"minecraft:unbreakable\": {}}, count: 1, id: \"minecraft:netherite_boots\"}"
-                ]
+                "type": "target_hostile",
+                "payload": {}
             }
-            ```
-        -   `effect_mobs`: The effect will apply on hostile mobs when the player is near. The duration of the effect is fixed to `2` seconds.
-            -   `String effect_id`: The ID of the effect. format like `<mod>:<effect_path>`.
-            -   `Integer amplifier`: The amplifier of the effect, `0` for Level I, and so on.
-            -   `Integer radius`: The radius of the effect. The effect will apply on all hostile mobs in the radius.
-            -   Example:
-            ```json
+        ],
+        "actions": [
             {
-                "type": "event",
-                "value": ["effect_mobs", "minecraft:wither", "0", "8"]
+                "type": "effect",
+                "payload": {
+                    "effect": "minecraft:regeneration",
+                    "duration": 120,
+                    "amplifier": 1
+                }
             }
-            ```
-        -   `add_loot_table`: The custom loot table will add to specific entity.
-            -   `String entity_id`: The ID of the entity. format like `<mod>:<entity_path>`.
-            -   `String loot_table_id`: The ID of the loot table. format like `<mod>:<loot_table_path>`.
-            -   Example:
-            ```json
+        ]
+    }
+}
+```
+
+`ore_roulette`-style break trigger with a block tag and placed-block filtering:
+
+```json
+{
+    "type": "trigger",
+    "payload": {
+        "eventType": "break",
+        "count": 1,
+        "cooldown": 0,
+        "preventPlaceBreak": true,
+        "conditions": [
             {
-                "type": "event",
-                "value": [
-                    "add_loot_table",
-                    "minecraft:villager",
-                    "roguelikemc:villager_slayer"
-                ]
+                "type": "target_block",
+                "payload": {
+                    "tag": "roguelikemc:overworld_ores"
+                }
             }
-            ```
-        -   `provoked`: The player will be provoked by the hostile/passive mobs. The mobs will attack the player when they are near in `8` blocks.
-            -   `String entity_id`: The ID of the entity. format like `<mod>:<entity_path>`.
-            -   Example:
-            ```json
+        ],
+        "actions": [
             {
-                "type": "event",
-                "value": ["provoked", "minecraft:iron_golem"]
+                "type": "command",
+                "payload": {
+                    "command": "loot give @s loot roguelikemc:ore_roulette"
+                }
             }
-            ```
+        ]
+    }
+}
+```
+
+Built-in helpers used by some trigger upgrades include:
+
+-   Block tag: `roguelikemc:overworld_ores`
+-   Loot tables such as `roguelikemc:ore_roulette`, `roguelikemc:random_gold_armor`, and `roguelikemc:trade_emeralds_1_to_3`
 
 ## Creating Custom Upgrade Pools
 
-After 1.2.0 Update, the upgrade pool system is added to the game. You can create your own upgrade pools by creating a new `JSON` file in the `roguelikemc/upgrade_pool` folder in your datapack directory. The file name will be used as the upgrade pool ID.
+Custom upgrade pools are loaded from `data/<namespace>/upgrade_pool/`.
+
+Example pool file `data/example/upgrade_pool/default_pool.json`:
 
 ```json
 {
@@ -128,16 +249,23 @@ After 1.2.0 Update, the upgrade pool system is added to the game. You can create
     "roguelikemc:enduring_vitality",
     ...
     "roguelikemc:villager_slayer"
-  ],
+  ]
 }
-
 ```
 
-You can use command to set the upgrade pool for the player. The player can only draw upgrades from the specified pool.
-You can only modified the default_pool.json to make come upgrade cannot be draw but can grant by command.
+You can use commands to assign one or more upgrade pools to a player:
+
+-   If the player has active pools, their roll candidates are taken from the combined contents of those pools.
+-   If the resolved pool is empty, the game falls back to all loaded upgrades.
+
+The built-in default pool is `roguelikemc:default_pool`.
+
+When using commands, reference pool IDs by file stem. In the current implementation, pool IDs are resolved under the `roguelikemc:` namespace, so a pool file such as `my_pool.json` should be used as `roguelikemc:my_pool`.
+
+If you only want to remove some upgrades from random rolls while keeping them available to commands, editing `default_pool.json` is the easiest approach.
 
 # For Modpack Developers
 
 If you are a modpack developer, you can use the RoguelikeMC mod in any non-commercial modpack. The mod provides a lot of features that can be used to create a unique experience for your players.
 
-The only thing you need to be careful is the attribute or effect condition. If you remove the mod that provide the attribute or effect, it maybe cause unexpectedly error. So you need to make sure that the mod is always included in your modpack.
+Be careful when upgrades reference attributes, effects, entities, or loot from other mods. If you remove a dependency that those upgrades rely on, it can cause errors or broken behavior. Make sure the referenced mods are always included in your modpack.

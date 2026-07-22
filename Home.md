@@ -1,24 +1,24 @@
 # Welcome to the RoguelikeMC wiki!
 
-Here will teach you how to play this mod.
-And also provide some useful information for datapack and modpack developers.
+This wiki explains how to play RoguelikeMC and provides reference material for datapack and modpack developers.
 
-# Main System
+# Main Systems
 
 -   [Roguelike Upgrade System](https://github.com/Snowball0409/RoguelikeMC/wiki/Main-System#roguelike-upgrade-system)
 -   [Item Decay on Death](https://github.com/Snowball0409/RoguelikeMC/wiki/Main-System#item-decay-on-death)
 -   [Boss Defeat Progression](https://github.com/Snowball0409/RoguelikeMC/wiki/Main-System#boss-defeat-progression)
 
-# Utils
+# Utilities
 
 -   [Commands](https://github.com/Snowball0409/RoguelikeMC/wiki/Utils#commands)
 -   [Configuration](https://github.com/Snowball0409/RoguelikeMC/wiki/Utils#configuration)
 -   [Attributes](https://github.com/Snowball0409/RoguelikeMC/wiki/Utils#attributes)
--   [Upgrades Lists](https://github.com/Snowball0409/RoguelikeMC/wiki/Utils#upgrades-lists)
+-   [Upgrade List](https://github.com/Snowball0409/RoguelikeMC/wiki/Utils#upgrades-lists)
 
-# Helps
+# Developer Help
 
 -   [For Datapack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/Helps#for-datapack-developers)
+-   [Trigger Actions](https://github.com/Snowball0409/RoguelikeMC/wiki/Helps#trigger-actions)
 -   [For Modpack Developers](https://github.com/Snowball0409/RoguelikeMC/wiki/Helps#for-modpack-developers)
 
 

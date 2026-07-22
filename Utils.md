@@ -1,39 +1,43 @@
 # Commands
 
-Upgrade command format as follows:
+Upgrade command format:
 
 ```markdown
-/roguelikemc <player> upgrade <grant|remove|clear> [<upgrade>]
+/roguelikemc <player> upgrade <grant|remove|clear> [<upgrade_id>]
 ```
 
--   `grant`: Grant \<upgrade\> to player.
--   `remove`: Remove \<upgrade\> from player.
--   `clear`: Clear all upgrades from player. Without any arguments.
--   `upgrade`: The upgrade you want to grant or remove. You can use the upgrade name in suggestion.
+-   `grant`: Grant an upgrade to the target player.
+-   `remove`: Remove an upgrade from the target player.
+-   `clear`: Clear all upgrades from the target player. No additional argument is required.
+-   `upgrade_id`: An identifier such as `roguelikemc:swift_stride`. Suggestions are provided in game.
 
-Point command format as follows:
+Point command format:
 
 ```markdown
 /roguelikemc <player> point <add|get|remove|set> [<amount>]
 ```
 
--   `add`: Add \<amount\> of upgrade points to player.
--   `get`: Get upgrade points from player. Without any arguments.
--   `remove`: Remove \<amount\> of upgrade points from player.
--   `set`: Set \<amount\> of upgrade points to player.
+-   `add`: Add `<amount>` Upgrade Points to the target player.
+-   `get`: Show the current Upgrade Points of the target player.
+-   `remove`: Remove `<amount>` Upgrade Points from the target player.
+-   `set`: Set the target player's Upgrade Points to `<amount>`.
+-   `amount`: Must be a positive integer.
 
-Upgrade pool command format as follows:
+Upgrade pool command format:
 
 ```markdown
 /roguelikemc <player> upgrade_pool <add|get|remove> [<pool_id>]
 ```
--   `add`: Add \<pool_id\> to player.
--   `get`: Get upgrade pool from player. Without any arguments.
--   `remove`: Remove \<pool_id\> from player.
+-   `add`: Add an active upgrade pool to the target player.
+-   `get`: Show the target player's current active upgrade pools.
+-   `remove`: Remove an active upgrade pool from the target player.
+-   `pool_id`: A pool identifier such as `roguelikemc:default_pool`.
 
 # Configuration
 
-The config file named `roguelikemc-common.json`, format like below:
+The common config file is stored at `config/roguelikemc/roguelikemc-common.json`.
+
+Default format:
 
 ```json
 {
@@ -58,51 +62,53 @@ The config file named `roguelikemc-common.json`, format like below:
 }
 ```
 
-There are the explanation of the config:
+Config reference:
 
--   `enableUpgradeSystem`: Enable the upgrade system. If it not enable, the upgrade system will not work.
--   `enableKillHostileEntityUpgrade`: Enable the upgrade system by **kill hostile entity** method.
--   `enableAdvancementUpgrade`: Enable the upgrade system by **gain advancement** method.
--   `enableLevelUpgrade`: Enable the upgrade system by **level up** method.
--   `enableClearInventoryAfterDeath`: Enable the clear inventory after death. Priority is higher than `enableDecayInventoryAfterDeath`.
--   `enableClearEquipmentAfterDeath`: Enable the clear equipment after death. Priority is higher than `enableDecayEquipmentAfterDeath`, include inventory equipment.
--   `enableDecayInventoryAfterDeath`: Enable the decay inventory after death.
--   `enableDecayEquipmentAfterDeath`: Enable the decay equipment after death, include inventory equipment.
--   `enableLinearGameStage`: Enable the linear game stage.
+-   `enableUpgradeSystem`: Master switch for the upgrade system.
+-   `enableKillHostileEntityUpgrade`: Allow Upgrade Points from hostile mob kills.
+-   `enableAdvancementUpgrade`: Allow Upgrade Points from advancements.
+-   `enableLevelUpgrade`: Allow Upgrade Points from level gain.
+-   `enableClearInventoryAfterDeath`: Clear inventory on death. This takes priority over `enableDecayInventoryAfterDeath`.
+-   `enableClearEquipmentAfterDeath`: Clear equipment on death. This takes priority over `enableDecayEquipmentAfterDeath`.
+-   `enableDecayInventoryAfterDeath`: Decay inventory stacks on death.
+-   `enableDecayEquipmentAfterDeath`: Decay equipment on death.
+-   `enableLinearGameStage`: Enable boss-based stage progression.
 
--   `killHostileEntityRequirement`: The kill hostile entity requirement. Every time you gain upgrade point by kill hostile entity. In this setting, you need to kill 10 hostile entities to gain upgrade point.
--   `amountOfLevelUpgrade`: The amount of level you need to level up to gain upgrade point. In this setting, you need to level up 5 levels to gain upgrade point.
--   `amountOfAdvancementUpgrade`: The amount of advancement you need to gain to gain upgrade point. In this setting, you need to gain 1 advancement to gain upgrade point.
--   `decayInventoryPercentage`: The percentage of decaying after you dead. In this setting, each stack of Inventory has a 60% chance of decaying. Value is also use on equipment decay.
--   `decayItem`: The item you will get after decay.
--   `decayItemAmountMinMax`: The stack amount after decay.
--   `gameStageEntities`: The entities you need to defeat to unlock the next game stage.
--   `bannedUpgrades`: The upgrades you want to ban. You can use the upgrade name in suggestion.
--   `gameStageDecayPercentage`: The percentage of damage decaying before you unlock game stage.
+-   `killHostileEntityRequirement`: Number of hostile mob kills required to gain 1 Upgrade Point.
+-   `amountOfLevelUpgrade`: Number of levels required to gain 1 Upgrade Point.
+-   `amountOfAdvancementUpgrade`: Number of advancements required to gain 1 Upgrade Point.
+-   `decayInventoryPercentage`: Chance for each affected stack to decay on death. The same value is also used for equipment decay.
+-   `decayItem`: The replacement item used when a stack decays.
+-   `decayItemAmountMinMax`: Minimum and maximum replacement amount for a decayed stack.
+-   `gameStageEntities`: Ordered list of boss entity IDs used for stage progression.
+-   `bannedUpgrades`: Upgrade IDs that should never be rolled.
+-   `gameStageDecayPercentage`: Damage reduction applied when attacking a boss that belongs to a later, still-locked stage. For example, `0.9` means 90% of the damage is removed.
 
 # Attributes
 
-After RoguelikeMC 1.1.0, there are some new attributes added to the game. You can use them in your datapack or modpack.
+RoguelikeMC adds the following custom attributes. You can use them in your datapack or modpack.
+
 | Attribute Name | Base Value | Range | Description |
 |----------------|------------|-------|-------------|
-|`rogueliekmc:experience_gain`| 0 | 0-100 | The experience extra gain percentage from Experience Orb collision. |
-|`roguelikemc:damage_ratio`| 0 | 0-100 | The damage extra gain percentage. For example, if `damage_ratio==1`, you will get `amount * (1 + damage_ratio)` damage. |
-|`roguelikemc:critical_chance`| 0| 0-1| The critical chance percentage. For example, if `critical_chance==0.1`, you will get 10% chance to deal critical damage. |
-|`roguelikemc:critical_damage`| 0.5 | 0-10 | The critical damage extra gain percentage. For example, if `critical_damage==1`, you will get `amount \* (1 + critical_damage)` damage. It affect vanilla critical hit damage, too.|
+|`roguelikemc:experience_gain`| 0.0 | 0.0-100.0 | Grants extra XP when picking up experience orbs. Extra XP = `floor(base_xp * experience_gain)`. |
+|`roguelikemc:damage_ratio`| 0.0 | -1.0-100.0 | Modifies damage taken by the player. Final damage = `amount * (1 + damage_ratio)`. |
+|`roguelikemc:critical_chance`| 0.0 | 0.0-1.0 | Extra critical hit chance. For example, `0.1` means a 10% extra chance to crit. |
+|`roguelikemc:critical_damage`| 0.5 | 0.0-10.0 | Critical damage multiplier bonus. Final critical multiplier = `1 + critical_damage`. |
+|`roguelikemc:thorns_damage`| 0.0 | 0.0-10.0 | Reflects incoming damage back to the attacker. Reflected damage = `amount * thorns_damage`. |
 
 # Upgrades Lists
 
-The upgrades have the following attributes:
+Upgrade rolls always show 3 options. The rarity weights and metadata behave as follows:
 
-1. `tier`: The tier of the upgrade. The possible values are `common`, `rare`, `epic`, and `legendary`. It affect the rate you draw from upgrade pool.
+1. `tier`: The rarity of the upgrade. Possible values are `common`, `rare`, `epic`, and `legendary`. It affects the roll weight.
     - `common`: 50%
     - `rare`: 30%
     - `epic`: 15%
     - `legendary`: 5%
-2. `isPermanent`: Whether the upgrade is permanent or not. If it is permanent, the upgrade will be retained even after death. If it is not permanent, the upgrade will be lost after death.
-3. `isUnique`: Whether the upgrade is unique or not. If it is unique, you can only have one of this upgrade. If it is not unique, you can have multiple of this upgrade.
+2. `isPermanent`: Permanent upgrades are kept after death. Non-permanent upgrades are removed on death.
+3. `isUnique`: Unique upgrades can only be owned once and will not be rolled again while already owned.
 
-Below is the list of upgrades in RoguelikeM default:
+Below is the list of built-in upgrades in RoguelikeMC. Entries that mention kills, attacks, damage taken, trades, mining, or level-ups are typically implemented with the `trigger` action type.
 | Name | tier | isPermanent | isUnique | Description |
 | ----------------- | --------- | ----------- | -------- | ----------------------------------------------------------------------------- |
 | skyborn | legendary | false | true | Allows creative flight, but maximum health is halved |
@@ -155,5 +161,33 @@ Below is the list of upgrades in RoguelikeM default:
 | golden_fortune | common | false | false | Receive 16 of golden apple |
 | equestrian_gift | common | false | false | Receive a horse |
 | feathers_grace | common | false | true | Gain Slow Falling |
-| tide_glider | common | true | false | Water movement speed + 30% |
+| tide_glider | common | true | false | Water movement speed + 33% |
 | eternal_companion | common | false | false | Receive a tamed cat |
+| predators_momentum | common | false | true | Every 2 kills grant Speed II for 5s, max once per 5s |
+| sparring_insight | common | false | true | Each attack on a hostile mob grants 1 experience point |
+| adrenaline_dash | common | false | true | Taking damage grants Speed II for 5s, max once per 60s |
+| village_haggle | common | false | true | Every 5 trades with villagers/traders grant 1-3 emeralds |
+| levelers_echo | common | false | true | Each level gained grants 10 bonus experience points |
+| revealing_light | common | false | true | Hostile mobs around you are glowing |
+| pioneers_cache | common | false | false | Receive logs, planks, sticks, torches, apples, and bread |
+| homestead_flock | common | false | false | Receive 2 each of chickens, pigs, cows, and sheep |
+| crimson_reckoning | rare | false | true | Every 3 kills grant Regeneration II for 6s, max once per 8s |
+| bloodrush_strike | rare | false | true | Every 3 hits on hostiles grant Strength II for 5s, max once per 20s |
+| repercussion_burst | rare | false | true | Every 5 hits taken deal Instant Damage to nearby hostiles |
+| ore_roulette | rare | false | true | Mining overworld ores may drop a random ore; placed ores don't count |
+| gilded_spoils | rare | false | true | Mining 5 gold ores grants random golden armor; placed ores don't count |
+| miasma_ward | rare | false | true | Every 4 hits taken release a Weakness cloud and weaken nearby hostiles, max once per 10s |
+| goldfang_hoard | rare | false | true | Zombified Piglins may drop gold blocks, but become hostile |
+| voidstone_grudge | rare | false | true | Endermen may drop obsidian, but become hostile |
+| enfeebling_aura | rare | false | true | Hostile mobs around you are weakened |
+| marksmans_codex | rare | false | false | Receive an enchanted book: Power V, Unbreaking III, Infinity, Punch II, Flame |
+| reapers_bounty | epic | false | true | Every 5 kills grant 1 golden apple, max once per 20s |
+| merchant_crown | epic | false | true | Every 20 trades grant a diamond and permanently +1 Luck |
+| ascendant_tempering | epic | false | true | Every 5 levels grant permanent +0.5 health, attack, and armor |
+| witherforged_scrap | epic | true | false | Wither Skeletons may drop Netherite Scrap |
+| gravity_snare | epic | false | true | Hostile mobs around you are levitated |
+| piglins_favor | epic | false | true | Your helmet becomes an unbreakable, bound Golden Helmet |
+| frostsoul_treads | epic | false | true | Your boots become bound Leather Boots, Knockback Resistance +1, Movement Speed +10% |
+| emberheart | epic | false | true | Gain Fire Resistance |
+| excalibur | legendary | false | true | Receive Excalibur, a stone sword with Netherite-level damage |
+| oceans_blessing | legendary | false | true | Gain Conduit Power |
